@@ -115,3 +115,137 @@ window.addEventListener('resize', () => {
   }
   ScrollTrigger.refresh();
 });
+
+const concerns = document.querySelector('.concerns');
+const concernBubbles = gsap.utils.toArray('.concerns__bubble');
+const concernBubbleContents = gsap.utils.toArray('.concerns__bubble-inner');
+const concernGlow = document.querySelector('.concerns__glow');
+const concernMemoji = document.querySelector('.concerns__memoji');
+const questionReply = document.querySelector('.concerns__reply--question');
+const answerReply = document.querySelector('.concerns__reply--answer');
+
+if (concerns) {
+  if (reducedMotion.matches) {
+    gsap.set([concernGlow, ...concernBubbles, concernMemoji, questionReply, answerReply], {
+      autoAlpha: 1,
+    });
+  } else {
+    function animateConcerns(pin) {
+      const floatTweens = concernBubbles.map((bubble, index) => gsap.to(bubble, {
+        y: index % 2 === 0 ? -5 : 5,
+        duration: 2.2 + index * 0.2,
+        delay: index * 0.12,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
+        paused: true,
+      }));
+      let floating = false;
+
+      const timeline = gsap.timeline({
+        paused: true,
+        onUpdate() {
+          if (floating || this.time() < 0.48) return;
+          floating = true;
+          floatTweens.forEach((tween) => tween.play());
+        },
+      });
+
+      timeline
+        .fromTo(concernGlow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.34, ease: 'none' }, 0)
+        .fromTo(concernBubbleContents, { y: 4, autoAlpha: 0 }, {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.18,
+          stagger: 0.06,
+          ease: 'power1.out',
+        }, 0)
+        .fromTo(concernMemoji, { scale: 0, autoAlpha: 0 }, {
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.7,
+          ease: 'back.out(2)',
+        }, 0.5)
+        .fromTo(questionReply, { y: 16, scale: 0.88, autoAlpha: 0 }, {
+          y: 0,
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.48,
+          ease: 'power2.out',
+        }, 1.3)
+        .fromTo(answerReply, { y: 16, scale: 0.88, autoAlpha: 0 }, {
+          y: 0,
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.48,
+          ease: 'power2.out',
+        }, 1.9);
+
+      const trigger = ScrollTrigger.create({
+        trigger: concerns,
+        start: pin ? 'top top' : 'top 70%',
+        end: pin ? '+=1400' : 'bottom 25%',
+        pin,
+        invalidateOnRefresh: true,
+        onEnter() {
+          timeline.timeScale(1).play();
+        },
+        onLeaveBack() {
+          timeline.timeScale(5).reverse();
+        },
+      });
+
+      return () => {
+        trigger.kill();
+        timeline.kill();
+        floatTweens.forEach((tween) => tween.kill());
+      };
+    }
+
+    const concernMedia = gsap.matchMedia();
+    concernMedia.add('(min-width: 921px)', () => animateConcerns(true));
+    concernMedia.add('(max-width: 920px)', () => animateConcerns(false));
+  }
+}
+
+const brandValues = document.querySelector('.brand-values');
+const brandValueCards = gsap.utils.toArray('.brand-values__card');
+
+if (brandValues && !reducedMotion.matches) {
+  function animateBrandValues(pin) {
+    const timeline = gsap.timeline({ paused: true });
+    timeline.fromTo(brandValueCards, {
+      y: 24,
+      autoAlpha: 0,
+    }, {
+      y: 0,
+      autoAlpha: 1,
+      duration: 0.2,
+      stagger: 0.2,
+      ease: 'power2.out',
+    });
+
+    const trigger = ScrollTrigger.create({
+      trigger: brandValues,
+      start: pin ? 'top 45px' : 'top 70%',
+      end: pin ? '+=900' : 'bottom top',
+      pin,
+      invalidateOnRefresh: true,
+      onEnter() {
+        timeline.timeScale(1).play();
+      },
+      onLeaveBack() {
+        timeline.timeScale(3).reverse();
+      },
+    });
+
+    return () => {
+      trigger.kill();
+      timeline.kill();
+    };
+  }
+
+  const brandValueMedia = gsap.matchMedia();
+  brandValueMedia.add('(min-width: 921px)', () => animateBrandValues(true));
+  brandValueMedia.add('(max-width: 920px)', () => animateBrandValues(false));
+}
