@@ -1,0 +1,181 @@
+@font-face {
+  font-family: Pretendard;
+  src: url("./public/assets/Pretendard-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Pretendard;
+  src: url("./public/assets/Pretendard-ExtraBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --header-height: 61px;
+  --stage-gap: 27px;
+  --stage-top: 88px;
+  font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  color: #121212;
+  background: #fff;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+main { padding-top: var(--header-height); }
+
+.site-header {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: #fff;
+}
+
+.site-header__inner {
+  width: 100%;
+  height: 100%;
+  padding: 0 6.67% 0 2.45%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 171px;
+  height: 28px;
+  text-decoration: none;
+}
+
+.brand img { display: block; flex: none; }
+.site-nav { display: flex; align-items: center; gap: 42px; }
+.site-nav a {
+  color: #3f3f3f;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 300ms ease-in-out;
+}
+.site-nav a:hover, .site-nav a:focus-visible { color: #aa2222; }
+
+.hero-stage {
+  position: relative;
+  width: calc(100% - 84px);
+  max-width: 1836px;
+  height: min(874px, calc(100svh - 108px));
+  margin: var(--stage-gap) auto 0;
+}
+
+.hero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: min(1040px, 100%);
+  aspect-ratio: 1040 / 533;
+  border-radius: 56.6px;
+  transform: translate(-50%, -50%);
+}
+
+.hero__video,
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #7398af;
+}
+
+.hero__veil {
+  background: rgba(217, 217, 217, .29);
+  backdrop-filter: blur(6.6px);
+  -webkit-backdrop-filter: blur(6.6px);
+}
+
+.hero__title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(701px, calc(100% - 48px));
+  margin: 0;
+  color: #fff;
+  font-size: clamp(48px, 6vw, 115px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.045em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hero__title > span { display: block; }
+.hero__title-first {
+  display: flex !important;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* 다음 디자인 섹션이 연결되기 전에도 고정 구간 끝까지 스크롤할 수 있게 한다. */
+.next-section-slot { min-height: 100svh; }
+
+.page-placeholder {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.page-placeholder h1 { margin: 0; font-size: 48px; }
+.page-placeholder p { margin: 0; color: #666; }
+
+@media (max-width: 800px) {
+  :root {
+    --header-height: 64px;
+    --stage-gap: 16px;
+    --stage-top: 80px;
+  }
+  .site-header__inner { padding: 0 20px; }
+  .site-nav { gap: 16px; }
+  .site-nav a { font-size: 12px; }
+  .brand { width: 135px; gap: 3px; }
+  .brand img:first-child { width: 58px; height: auto; }
+  .brand img:last-child { width: 74px; height: auto; }
+  .hero-stage {
+    width: calc(100% - 32px);
+    height: min(700px, calc(100svh - 96px));
+  }
+  .hero__title { font-size: clamp(35px, 6vw, 60px); }
+}
+
+@media (max-width: 520px) {
+  .site-header__inner { gap: 12px; padding: 0 16px; }
+  .brand { width: 105px; }
+  .brand img:first-child { width: 45px; }
+  .brand img:last-child { width: 57px; }
+  .site-nav { gap: 9px; }
+  .site-nav a { font-size: 10px; }
+  .hero-stage { min-height: 380px; }
+  .hero__title { font-size: clamp(26px, 7vw, 38px); }
+}

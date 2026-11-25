@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Base Friend</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./public/vendor/gsap.min.js" defer></script>
+    <script src="./public/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./index.html" aria-label="Base Friend 홈">
+          <img src="./public/assets/logo-mark.svg" alt="" width="73" height="27" />
+          <img src="./public/assets/logo-word.svg" alt="Base Friend" width="93" height="28" />
+        </a>
+
+        <nav class="site-nav" aria-label="주요 메뉴">
+          <a href="./app.html">APP</a>
+          <a href="./event.html">EVENT</a>
+          <a href="./promotion.html">PROMOTION</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-stage" aria-labelledby="hero-title">
+        <div class="hero">
+          <video
+            class="hero__video"
+            src="./public/assets/hero-stadium-scrub.mp4"
+            muted
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+            tabindex="-1"
+          ></video>
+          <div class="hero__veil" aria-hidden="true"></div>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__title-first"><span>이것이</span><span>바로</span></span>
+            <span>우리가 취미로</span>
+            <span>하나되는 방법</span>
+          </h1>
+        </div>
+      </section>
+      <div class="next-section-slot" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>
