@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>APP | Base Friend</title>
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./public/vendor/gsap.min.js" defer></script>
+    <script src="./public/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./app.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -20,9 +23,71 @@
         </nav>
       </div>
     </header>
-    <main class="page-placeholder">
-      <h1>APP</h1>
-      <p>앱 페이지를 준비 중입니다.</p>
+    <main class="app-page">
+      <section class="app-hero" aria-labelledby="app-hero-title">
+        <img class="app-hero__arc" src="./public/assets/app-hero-arc.svg" alt="" width="1920" height="670" />
+        <h1 class="app-hero__title" id="app-hero-title">
+          <span>내 손 안의 작은</span>
+          <strong>야구 비서</strong>
+        </h1>
+        <div class="app-hero__phones" role="img" aria-label="베이스프렌드 앱을 보여주는 세 대의 스마트폰">
+          <img class="app-hero__phone app-hero__phone--left" src="./public/assets/app-phone-shell.png" alt="" width="287" height="586" />
+          <img class="app-hero__phone app-hero__phone--right" src="./public/assets/app-phone-shell.png" alt="" width="287" height="586" />
+          <div class="app-hero__phone--center">
+            <img class="app-hero__phone-screen" src="./public/assets/app-phone-screen.png" alt="" width="257" height="557" />
+            <img class="app-hero__phone-shell" src="./public/assets/app-phone-shell.png" alt="" width="287" height="586" />
+          </div>
+        </div>
+      </section>
+      <div class="app-content">
+        <section class="app-detail app-detail--route" aria-labelledby="app-route-title">
+          <img class="app-route__map" src="./public/assets/app-route-map.png" alt="" width="905" height="1021" />
+          <div class="app-detail__phone app-detail__phone--route" aria-hidden="true"><img src="./public/assets/app-phone-shell.png" alt="" width="287" height="586" /></div>
+          <div class="app-route__question" aria-hidden="true"><span>경기 시작 전까지 대체 뭐 하지?</span><i></i><i></i></div>
+          <img class="app-route__emoji" src="./public/assets/app-route-emoji.png" alt="" width="145" height="145" />
+          <div class="app-detail__copy app-detail__copy--route">
+            <h2 class="app-detail__heading" id="app-route-title"><span>그런 당신에게</span><strong>AI 동선 추천으로 편하게</strong></h2>
+            <p>매일같이 쏟아지는 맛집, 카페, 핫플레이스.<br />웨이팅은 또 왜 이렇게 많고, 심지어 서로 다 떨어져 있을까요?<br /><br />결정하기 힘든 당신을 위해 동선을 추천해 드려요.<br />출발지 기준으로 야구장까지 가는 길, 요즘 핫한 곳들만 콕 집어요.<br />혼자도 당연히 괜찮지만, 모집한 메이트와 같이 돌아다녀도 좋아요.<br /><br />저장한 동선은 마음대로 공유가 가능해요.<br />나만의 여행을 즐겨보세요!</p>
+          </div>
+          <div class="app-route__path" aria-label="부산역에서 부산밀면, 브레드카페를 거쳐 사직야구장까지 이어지는 동선">
+            <div class="app-route__path-line"><span></span><span></span><span></span><span></span></div>
+            <div class="app-route__path-labels"><span>부산역</span><span>부산밀면</span><span>브레드카페</span><span>사직야구장</span></div>
+          </div>
+        </section>
+        <section class="app-detail app-detail--mate" aria-labelledby="app-mate-title">
+          <img class="app-mate__face" src="./public/assets/app-smile-face.png" alt="" width="612" height="672" />
+          <div class="app-detail__phone app-detail__phone--mate" aria-hidden="true"><img src="./public/assets/app-phone-shell.png" alt="" width="287" height="586" /></div>
+          <div class="app-detail__copy app-detail__copy--mate">
+            <h2 class="app-detail__heading" id="app-mate-title"><span>그런 당신에게</span><strong>메이트와 일사천리로 한번에</strong></h2>
+            <p>야구를 같이 볼 사람을 찾은 것 같아서 기쁜데,<br />그래도 선뜻 말을 걸기에는 겁날 때가 있죠.<br /><br />베이스프렌드의 메이트 매칭 기능은 자연스러운 흐름으로<br />약속 확정과 일정 공유, 채팅 개시부터 마무리까지 쭉 연결해요.<br /><br />좋은 인연을 찾아보세요. 의외로 가까이에 있답니다.</p>
+          </div>
+          <div class="app-mate__notification"><img src="./public/assets/app-mate-notification-icon.png" alt="" width="32" height="32" /><div class="app-mate__notification-copy"><strong>메이트로 매칭되었어요! <span>🥳</span></strong><p>나나님이 메이트 요청을 수락했어요.<br />채팅으로 일정을 정해보세요.</p></div><small>지금</small></div>
+          <div class="app-mate__plan"><div class="app-mate__plan-header">나나님이 메이트 플랜을 공유했어요.</div><div class="app-mate__plan-body"><div class="app-mate__plan-info"><span>2026.09.10 (목)</span><b>KT vs 롯데</b><span>오후 18:30 · 사직야구장</span></div><div class="app-mate__plan-actions"><span>동선 확인하기</span><span>나도 수락하기</span></div></div></div>
+          <div class="app-mate__chat"><p>메이트 일정이 성사되었어요!</p><div class="app-mate__chat-out">저도 수락했습니다! 동선 좋네요 :)</div><div class="app-mate__chat-in">감사합니다. 목요일에 봬요!</div></div>
+        </section>
+        <section class="app-detail app-detail--partner" aria-labelledby="app-partner-title">
+          <img class="app-partner__coupon" src="./public/assets/app-coupon.png" alt="" width="823" height="823" />
+          <div class="app-detail__phone app-detail__phone--partner" aria-hidden="true"><img src="./public/assets/app-phone-shell.png" alt="" width="287" height="586" /></div>
+          <div class="app-detail__copy app-detail__copy--partner">
+            <h2 class="app-detail__heading" id="app-partner-title"><span>그런 당신에게</span><strong>제휴 서비스로 웃을 수 있게</strong></h2>
+            <p>내 가게에 애정도 있고, 나름 수요도 있을 느낌인데<br />매번 오는 사람만 오고 매출은 낮고... 고민이 많으신가요?<br /><br />베이스프렌드의 차별화된 특별 할인 서비스로 고객을 늘리고<br />수익으로 이어지게 해 드릴게요. 절차도 간단합니다.<br /><br />관광 성지에 있는 가게들은 가끔 가격이 부담스러울 때가 있죠.<br />베이스프렌드의 제휴 할인쿠폰을 이용한다면<br />사장님도, 고객도 웃을 수 있어요.</p>
+          </div>
+          <div class="app-partner__stores" aria-label="제휴 할인 예시"><div class="app-partner__store"><img src="./public/assets/app-store-hotel.png" alt="" /><span>광안리 편안호텔<br /><strong>20% 할인</strong></span></div><div class="app-partner__store"><img src="./public/assets/app-store-cafe.png" alt="" /><span>서면 카페소프트<br /><strong>10% 할인</strong></span></div><div class="app-partner__store"><img src="./public/assets/app-store-beef.png" alt="" /><span>남천 우리소<br /><strong>10% 할인</strong></span></div></div>
+        </section>
+        <section class="app-outro" aria-labelledby="app-outro-title">
+          <div class="app-outro__phone" aria-hidden="true"><img class="app-outro__screen" src="./public/assets/app-phone-screen.png" alt="" width="257" height="557" /><img class="app-outro__shell" src="./public/assets/app-phone-shell.png" alt="" width="287" height="586" /></div>
+          <h2 id="app-outro-title"><span>베이스프렌드 앱과 함께라면</span><strong>야구 생활, 고민 끝!</strong></h2>
+          <div class="app-outro__badges"><img src="./public/assets/app-google-play.png" alt="Google Play" width="170" height="54" /><img src="./public/assets/app-app-store.png" alt="App Store" width="172" height="51" /></div>
+        </section>
+      </div>
     </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <img class="site-footer__logo" src="./public/assets/footer-logo.svg" alt="Base Friend" width="216" height="36" />
+        <p class="site-footer__copyright">© 2026 BaseFriend All rights reserved.</p>
+        <div class="site-footer__contact"><a href="mailto:basefriend@ggggg.com">MAIL basefriend@ggggg.com</a><a href="tel:0510000000">TEL 051-000-0000</a></div>
+        <div class="site-footer__legal"><span>이용약관</span><span>개인정보처리방침</span></div>
+      </div>
+    </footer>
   </body>
 </html>

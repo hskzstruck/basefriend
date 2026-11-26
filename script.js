@@ -249,3 +249,167 @@ if (brandValues && !reducedMotion.matches) {
   brandValueMedia.add('(min-width: 921px)', () => animateBrandValues(true));
   brandValueMedia.add('(max-width: 920px)', () => animateBrandValues(false));
 }
+
+const serviceIntro = document.querySelector('.service-intro');
+
+if (serviceIntro) {
+  const appFeatures = [...serviceIntro.querySelectorAll('.service-app__feature')];
+  const appDots = [...serviceIntro.querySelectorAll('.service-app__dots span')];
+
+  appFeatures.forEach((feature, index) => {
+    feature.addEventListener('mouseenter', () => {
+      appFeatures.forEach((item, itemIndex) => {
+        item.classList.toggle('is-active', itemIndex === index);
+        appDots[itemIndex].classList.toggle('is-active', itemIndex === index);
+      });
+    });
+
+    feature.addEventListener('mouseleave', () => {
+      feature.classList.remove('is-active');
+      appDots[index].classList.remove('is-active');
+    });
+  });
+}
+
+if (serviceIntro && !reducedMotion.matches) {
+  const serviceMedia = gsap.matchMedia();
+  const animateServiceBlock = (block, triggerElement, pinnedContainer, precedingReveal) => {
+    const text = [...block.querySelectorAll('.service-heading, .service-event__description, .service-partnership__description, .service-cta')];
+    const art = block.querySelector('.service-event__art, .service-partnership__art');
+    const glow = block.querySelector('.service-glow');
+    let waiting = false;
+    const reveal = gsap.timeline({ paused: true });
+    reveal
+      .fromTo(text, { y: 24 }, { y: 0, duration: 0.23, ease: 'power2.out' }, 0)
+      .fromTo(text, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.23, ease: 'none' }, 0)
+      .fromTo(art, { y: 24 }, { y: 0, duration: 0.23, ease: 'power2.out' }, 0.23)
+      .fromTo(art, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.23, ease: 'none' }, 0.23)
+      .fromTo(glow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.23, ease: 'none' }, 0.23);
+
+    const trigger = ScrollTrigger.create({
+      trigger: triggerElement,
+      start: 'top 80%',
+      pinnedContainer,
+      onEnter() {
+        if (precedingReveal && precedingReveal.progress() < 1) {
+          waiting = true;
+          precedingReveal.eventCallback('onComplete', () => {
+            if (waiting) reveal.play();
+            waiting = false;
+          });
+        } else {
+          reveal.play();
+        }
+      },
+      onLeaveBack() {
+        waiting = false;
+        reveal.reverse();
+      },
+    });
+
+    return {
+      reveal,
+      cleanup() {
+        waiting = false;
+        if (precedingReveal) precedingReveal.eventCallback('onComplete', null);
+        trigger.kill();
+        reveal.kill();
+        gsap.set([...text, art, glow], { clearProps: 'transform,opacity,visibility' });
+      },
+    };
+  };
+
+  serviceMedia.add('(min-width: 1309px)', () => {
+    const appHeading = serviceIntro.querySelector('.service-app__heading');
+    const appFeatures = serviceIntro.querySelector('.service-app__features');
+    const appDots = serviceIntro.querySelector('.service-app__dots');
+    const appFeatureGroup = [appFeatures, appDots];
+    const appPhone = serviceIntro.querySelector('.service-app__phone');
+    const appGlow = serviceIntro.querySelector('.service-app__glow');
+
+    const reveal = gsap.timeline({ paused: true });
+    reveal
+      .fromTo(appHeading, { y: 24 }, {
+        y: 0,
+        duration: 0.23,
+        ease: 'power2.out',
+      }, 0.3)
+      .fromTo(appHeading, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.23, ease: 'none' }, 0.3)
+      .fromTo(appFeatureGroup, { y: 24 }, {
+        y: 0,
+        duration: 0.23,
+        ease: 'power2.out',
+      }, 0.535)
+      .fromTo(appFeatureGroup, { autoAlpha: 0 }, {
+        autoAlpha: 1,
+        duration: 0.23,
+        ease: 'none',
+      }, 0.535)
+      .fromTo([appGlow, appPhone], { y: 24 }, {
+        y: 0,
+        duration: 0.23,
+        ease: 'power2.out',
+      }, 0.77)
+      .fromTo([appGlow, appPhone], { autoAlpha: 0 }, {
+        autoAlpha: 1,
+        duration: 0.23,
+        ease: 'none',
+      }, 0.77);
+
+    const trigger = ScrollTrigger.create({
+      trigger: serviceIntro,
+      start: 6167,
+      end: () => `+=${window.innerHeight}`,
+      pin: serviceIntro,
+      pinSpacing: true,
+      invalidateOnRefresh: true,
+      onEnter() {
+        reveal.timeScale(1).play();
+      },
+      onLeaveBack() {
+        reveal.timeScale(4).reverse();
+      },
+    });
+    const eventBlock = animateServiceBlock(
+      serviceIntro.querySelector('.service-event'),
+      serviceIntro.querySelector('.service-event__heading'),
+      serviceIntro,
+    );
+    const partnershipBlock = animateServiceBlock(
+      serviceIntro.querySelector('.service-partnership'),
+      serviceIntro.querySelector('.service-partnership__heading'),
+      serviceIntro,
+      eventBlock.reveal,
+    );
+
+    return () => {
+      partnershipBlock.cleanup();
+      eventBlock.cleanup();
+      trigger.kill();
+      reveal.kill();
+    };
+  });
+
+  serviceMedia.add('(max-width: 1308px)', () => {
+    const event = serviceIntro.querySelector('.service-event');
+    const partnership = serviceIntro.querySelector('.service-partnership');
+    const eventBlock = animateServiceBlock(event, event);
+    const partnershipBlock = animateServiceBlock(partnership, partnership, undefined, eventBlock.reveal);
+
+    return () => {
+      partnershipBlock.cleanup();
+      eventBlock.cleanup();
+    };
+  });
+}
+
+const impactCharacter = document.querySelector('.impact__character');
+if (impactCharacter && !reducedMotion.matches) {
+  gsap.to(impactCharacter, {
+    y: -12,
+    duration: 2.2,
+    ease: 'sine.inOut',
+    repeat: -1,
+    yoyo: true,
+  });
+}
