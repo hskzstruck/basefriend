@@ -693,49 +693,46 @@ main { padding-top: var(--header-height); }
 }
 .app-detail, .app-outro { position: static; }
 .app-detail--route::before,
-.app-detail--partner::before,
-.app-detail--partner::after { position: absolute; z-index: 0; border-radius: 50%; content: ""; pointer-events: none; }
+.app-mate__glow,
+.app-detail--partner::after { position: absolute; z-index: 0; border-radius: 50%; opacity: .2; content: ""; pointer-events: none; }
 .app-detail--route::before {
   top: -21px;
   left: calc(50% - 944px);
   width: 595px;
   height: 595px;
-  background: radial-gradient(circle, rgba(243, 173, 178, .67) 0, rgba(255, 241, 242, 0) 72%);
+  background: radial-gradient(circle, #f3adb2 0, rgba(255, 241, 242, 0) 72%);
+  mask-image: linear-gradient(to right, #000 0 80%, transparent 97%);
 }
-.app-detail--partner::before {
+.app-mate__glow {
   top: 665px;
   left: calc(50% - 790px);
   width: 564px;
   height: 564px;
-  background: radial-gradient(circle, rgba(243, 226, 177, .7) 0, rgba(255, 241, 242, 0) 72%);
+  background: radial-gradient(circle, #f3e2b1 0, rgba(255, 241, 242, 0) 72%);
+  mask-image: linear-gradient(to right, #000 0 55%, transparent 75%);
 }
 .app-detail--partner::after {
   top: 1669px;
   left: calc(50% - 872px);
   width: 646px;
   height: 646px;
-  background: radial-gradient(circle, rgba(88, 150, 224, .5) 0, rgba(245, 245, 245, 0) 72%);
+  background: radial-gradient(circle, #5896e0 0, rgba(245, 245, 245, 0) 72%);
+  mask-image: linear-gradient(to right, #000 0 58%, transparent 78%);
 }
-.app-route__map { position: absolute; z-index: 0; top: -258px; left: calc(50% - 965px); width: 910px; height: 1020px; object-fit: contain; opacity: .2; }
+.app-route__map { position: absolute; z-index: 2; top: -258px; left: calc(50% - 965px); width: 910px; height: 1020px; object-fit: contain; opacity: .4; }
 .app-detail__phone {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   width: 287px;
   height: 586px;
 }
-.app-detail__phone::before {
-  position: absolute;
-  inset: 15px 15px 15px;
-  border-radius: 34px;
-  background: radial-gradient(ellipse at 50% 88%, #f2e1dc 0, #fff8f6 44%, #fff 78%);
-  content: "";
-}
 .app-detail__phone img { position: relative; display: block; width: 100%; height: 100%; }
+.app-detail__phone .app-detail__phone-screen { position: absolute; top: 9px; left: 13px; width: 260px; height: 566px; border-radius: 35px; }
+.app-detail__phone .app-detail__phone-shell { z-index: 1; }
 .app-detail__phone--route { top: 58px; left: calc(50% - 369px); }
 .app-detail__phone--mate { top: 839px; left: calc(50% - 369px); }
-.app-detail__phone--mate::before { background: radial-gradient(ellipse at 48% 88%, #f2edda 0, #fffdf3 46%, #fff 78%); }
 .app-detail__phone--partner { top: 1958px; left: calc(50% - 369px); }
-.app-detail__copy { position: absolute; z-index: 2; left: calc(50% + 39px); }
+.app-detail__copy { position: absolute; z-index: 4; left: calc(50% + 39px); }
 .app-detail__copy--route { top: 152px; }
 .app-detail__copy--mate { top: 933px; }
 .app-detail__copy--partner { top: 2052px; }
@@ -753,7 +750,7 @@ main { padding-top: var(--header-height); }
 }
 .app-route__question {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   top: 22px;
   left: calc(50% + 151px);
   width: 368px;
@@ -771,16 +768,17 @@ main { padding-top: var(--header-height); }
 .app-route__question i { position: absolute; display: block; border-radius: 50%; background: #f9f5e9; box-shadow: 0 4px 4px rgba(0, 0, 0, .11); }
 .app-route__question i:first-of-type { top: 87px; left: 328px; width: 27px; height: 27px; }
 .app-route__question i:last-of-type { top: 118px; left: 355px; width: 14px; height: 14px; }
-.app-route__emoji { position: absolute; top: 123px; left: calc(50% + 515px); width: 145px; height: 145px; object-fit: contain; }
+.app-route__emoji { position: absolute; z-index: 2; top: 123px; left: calc(50% + 515px); width: 145px; height: 145px; object-fit: contain; }
 .app-route__path { position: absolute; top: 574px; left: calc(50% + 39px); width: 512px; }
 .app-route__path-line { position: relative; height: 39px; display: flex; gap: 69px; padding-left: 74px; }
-.app-route__path-line::before { position: absolute; top: 15px; right: 0; left: 0; height: 9px; border-radius: 5px; background: #aa2222; content: ""; }
-.app-route__path-line span { position: relative; flex: none; width: 39px; height: 39px; border-radius: 50%; background: #aa2222; }
-.app-route__path-line span::after { position: absolute; inset: 7px; border-radius: 50%; background: #26344a; content: ""; }
-.app-route__path-labels { display: flex; margin: 9px 0 0 39px; color: #3f3f3f; font-size: 14px; font-weight: 500; line-height: 1.5; text-align: center; }
+.app-route__path-line::before { position: absolute; top: 15px; right: 0; left: 0; height: 9px; border-radius: 5px; background: #cacaca; content: ""; }
+.app-route__path-progress { position: absolute; top: 15px; right: 0; left: 0; height: 9px; border-radius: 5px; background: #aa2222; transform: scaleX(0); transform-origin: left center; }
+.app-route__path-line span { position: relative; z-index: 1; flex: none; width: 39px; height: 39px; border-radius: 50%; background: #cacaca; }
+.app-route__path-line span i { position: absolute; inset: 7px; border-radius: 50%; background: #3a3a3a; }
+.app-route__path-labels { display: flex; margin: 9px 0 0 39px; color: #7d7d7d; font-size: 14px; font-weight: 500; line-height: 1.5; text-align: center; }
 .app-route__path-labels span { flex: none; width: 108px; }
-.app-mate__face { position: absolute; z-index: 1; top: 771px; left: calc(50% - 895px); width: 612px; height: 672px; object-fit: contain; opacity: .23; }
-.app-mate__notification, .app-mate__plan, .app-mate__chat { position: absolute; z-index: 2; }
+.app-mate__face { position: absolute; z-index: 2; top: 771px; left: calc(50% - 895px); width: 612px; height: 672px; object-fit: contain; opacity: .4; }
+.app-mate__notification, .app-mate__plan, .app-mate__chat { position: absolute; z-index: 4; }
 .app-mate__notification {
   top: 1266px;
   left: calc(50% + 30px);
@@ -827,14 +825,14 @@ main { padding-top: var(--header-height); }
 .app-mate__chat-out, .app-mate__chat-in { position: absolute; display: flex; align-items: center; justify-content: center; height: 63px; font-size: 18px; font-weight: 500; white-space: nowrap; }
 .app-mate__chat-out { top: 52px; left: 130px; width: 339px; border-radius: 35px 0 35px 35px; background: #aa2222; color: #fff; }
 .app-mate__chat-in { top: 138px; left: 50px; width: 296px; border-radius: 0 35px 35px 35px; background: #e5e5e5; color: #000; }
-.app-partner__coupon { position: absolute; z-index: 1; top: 1646px; left: calc(50% - 895px); width: 823px; height: 823px; object-fit: contain; opacity: .23; }
-.app-partner__stores { position: absolute; z-index: 2; top: 2443px; left: calc(50% + 39px); display: flex; gap: 21.5px; }
+.app-partner__coupon { position: absolute; z-index: 2; top: 1646px; left: calc(50% - 895px); width: 823px; height: 823px; object-fit: contain; opacity: .4; }
+.app-partner__stores { position: absolute; z-index: 4; top: 2443px; left: calc(50% + 39px); display: flex; gap: 21.5px; }
 .app-partner__store { position: relative; width: 140px; height: 156px; overflow: hidden; border-radius: 30px; background: #777; }
 .app-partner__store::after { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 58%, rgba(76, 76, 76, .7) 75%, #000 100%); content: ""; }
 .app-partner__store img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .app-partner__store span { position: absolute; z-index: 1; right: 8px; bottom: 15px; left: 16px; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.5; text-align: left; }
 .app-partner__store strong { color: #cacaca; font-size: 12px; font-weight: 600; }
-.app-outro::before, .app-outro::after { position: absolute; z-index: 0; width: 950px; height: 630px; border-radius: 50%; filter: blur(85px); content: ""; pointer-events: none; }
+.app-outro::before, .app-outro::after { position: absolute; z-index: 0; width: 950px; height: 630px; border-radius: 50%; filter: blur(85px); opacity: .2; content: ""; pointer-events: none; }
 .app-outro::before { top: 2670px; left: calc(50% - 1100px); background: radial-gradient(ellipse, #ffd3d9 0, #ffedf1 54%, transparent 75%); }
 .app-outro::after { top: 2570px; left: calc(50% + 120px); background: radial-gradient(ellipse, #dceefa 0, #eff9ff 54%, transparent 75%); }
 .app-outro__phone { position: absolute; z-index: 1; top: 2739px; left: calc(50% + 211px); width: 287px; height: 586px; }
@@ -852,9 +850,9 @@ main { padding-top: var(--header-height); }
   .app-detail { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 0; padding: 35px 0 85px; }
   .app-detail > *, .app-outro > * { position: relative; top: auto; right: auto; bottom: auto; left: auto; }
   .app-route__map { position: absolute; top: 220px; left: -220px; width: 620px; height: 695px; }
-  .app-detail--route::before { top: 260px; left: -100px; width: 400px; height: 400px; }
-  .app-detail--partner::before { top: 60px; left: -100px; width: 360px; height: 360px; }
-  .app-detail--partner::after { top: 530px; left: -120px; width: 430px; height: 430px; }
+  .app-detail--route::before { top: 260px; left: calc(50% - 543px); width: 400px; height: 400px; }
+  .app-mate__glow { position: absolute; top: 60px; left: calc(50% - 503px); width: 360px; height: 360px; }
+  .app-detail--partner::after { top: 530px; left: calc(50% - 573px); width: 430px; height: 430px; }
   .app-detail__copy { order: 0; width: min(100%, 620px); }
   .app-detail__phone { order: 1; margin: 30px 0 0; }
   .app-detail__copy p { white-space: normal; }
@@ -1189,4 +1187,8 @@ main { padding-top: var(--header-height); }
   .brand-values__card, .brand-values__photo { transition: none; }
   .service-app__feature, .service-app__number, .service-app__feature strong,
   .service-app__feature p, .service-app__dots span { transition: none; }
+  .app-route__path-progress { transform: none; }
+  .app-route__path-line span { background: #aa2222; }
+  .app-route__path-line span i { background: #26344a; }
+  .app-route__path-labels { color: #3f3f3f; }
 }

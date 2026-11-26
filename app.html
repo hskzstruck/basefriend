@@ -42,7 +42,7 @@
       <div class="app-content">
         <section class="app-detail app-detail--route" aria-labelledby="app-route-title">
           <img class="app-route__map" src="./public/assets/app-route-map.png" alt="" width="905" height="1021" />
-          <div class="app-detail__phone app-detail__phone--route" aria-hidden="true"><img src="./public/assets/app-phone-shell.png" alt="" width="287" height="586" /></div>
+          <div class="app-detail__phone app-detail__phone--route" aria-label="AI 동선 추천 앱 화면" role="img"><img class="app-detail__phone-screen" src="./public/assets/app-route-screen.png" alt="" width="260" height="566" /><img class="app-detail__phone-shell" src="./public/assets/app-phone-shell.png" alt="" width="287" height="586" /></div>
           <div class="app-route__question" aria-hidden="true"><span>경기 시작 전까지 대체 뭐 하지?</span><i></i><i></i></div>
           <img class="app-route__emoji" src="./public/assets/app-route-emoji.png" alt="" width="145" height="145" />
           <div class="app-detail__copy app-detail__copy--route">
@@ -50,11 +50,12 @@
             <p>매일같이 쏟아지는 맛집, 카페, 핫플레이스.<br />웨이팅은 또 왜 이렇게 많고, 심지어 서로 다 떨어져 있을까요?<br /><br />결정하기 힘든 당신을 위해 동선을 추천해 드려요.<br />출발지 기준으로 야구장까지 가는 길, 요즘 핫한 곳들만 콕 집어요.<br />혼자도 당연히 괜찮지만, 모집한 메이트와 같이 돌아다녀도 좋아요.<br /><br />저장한 동선은 마음대로 공유가 가능해요.<br />나만의 여행을 즐겨보세요!</p>
           </div>
           <div class="app-route__path" aria-label="부산역에서 부산밀면, 브레드카페를 거쳐 사직야구장까지 이어지는 동선">
-            <div class="app-route__path-line"><span></span><span></span><span></span><span></span></div>
+            <div class="app-route__path-line"><div class="app-route__path-progress" aria-hidden="true"></div><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
             <div class="app-route__path-labels"><span>부산역</span><span>부산밀면</span><span>브레드카페</span><span>사직야구장</span></div>
           </div>
         </section>
         <section class="app-detail app-detail--mate" aria-labelledby="app-mate-title">
+          <div class="app-mate__glow" aria-hidden="true"></div>
           <img class="app-mate__face" src="./public/assets/app-smile-face.png" alt="" width="612" height="672" />
           <div class="app-detail__phone app-detail__phone--mate" aria-hidden="true"><img src="./public/assets/app-phone-shell.png" alt="" width="287" height="586" /></div>
           <div class="app-detail__copy app-detail__copy--mate">
