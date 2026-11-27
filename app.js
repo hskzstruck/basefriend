@@ -158,11 +158,12 @@ const mateChat = document.querySelector('.app-mate__chat');
 const mateStatus = mateChat?.querySelector('p');
 const mateSent = mateChat?.querySelector('.app-mate__chat-out');
 const mateReceived = mateChat?.querySelector('.app-mate__chat-in');
+let mateFlowComplete = false;
 
 if (appContent && mateGlow && mateFace && matePhone && mateCopy && mateNotification && matePlan &&
     mateChat && mateStatus && mateSent && mateReceived &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const revealAt = 3744;
+  const revealAt = 3644;
   const root = document.documentElement;
   const flowShift = mateNotification.offsetTop - mateCopy.offsetTop;
   let hasRevealed = false;
@@ -175,8 +176,9 @@ if (appContent && mateGlow && mateFace && matePhone && mateCopy && mateNotificat
   gsap.set(matePlan, { y: -flowShift + 20, autoAlpha: 0 });
   gsap.set(mateChat, { y: -flowShift });
   gsap.set(mateStatus, { autoAlpha: 0 });
-  gsap.set(mateSent, { scaleX: 0, autoAlpha: 0, transformOrigin: '100% 50%' });
-  gsap.set(mateReceived, { scaleX: 0, autoAlpha: 0, transformOrigin: '0% 50%' });
+  gsap.set(mateSent.querySelector('i'), { scale: 0, autoAlpha: 0, transformOrigin: '100% 0%' });
+  gsap.set(mateReceived.querySelector('i'), { scale: 0, autoAlpha: 0, transformOrigin: '0% 0%' });
+  gsap.set([mateSent.querySelector('span'), mateReceived.querySelector('span')], { autoAlpha: 0 });
 
   const setupMateFlow = () => {
     const noticeAt = flowShift;
@@ -218,14 +220,21 @@ if (appContent && mateGlow && mateFace && matePhone && mateCopy && mateNotificat
     const playReceived = () => {
       if (!requested.received || !sentDone || started.received) return;
       started.received = true;
-      gsap.to(mateReceived, { scaleX: 1, autoAlpha: 1, duration: 0.35, ease: 'power2.out',
-        onComplete: () => { flowDone = true; releaseEndHold(); } });
+      gsap.timeline({ onComplete: () => {
+        flowDone = true;
+        releaseEndHold();
+        mateFlowComplete = true;
+        window.dispatchEvent(new Event('app:mate-flow-complete'));
+      } })
+        .to(mateReceived.querySelector('i'), { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'power2.out' })
+        .to(mateReceived.querySelector('span'), { autoAlpha: 1, duration: 0.16, ease: 'none' }, '-=0.12');
     };
     const playSent = () => {
       if (!requested.sent || !planDone || started.sent) return;
       started.sent = true;
-      gsap.to(mateSent, { scaleX: 1, autoAlpha: 1, duration: 0.35, ease: 'power2.out',
-        onComplete: () => { sentDone = true; playReceived(); } });
+      gsap.timeline({ onComplete: () => { sentDone = true; playReceived(); } })
+        .to(mateSent.querySelector('i'), { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'power2.out' })
+        .to(mateSent.querySelector('span'), { autoAlpha: 1, duration: 0.16, ease: 'none' }, '-=0.12');
     };
     const playPlan = () => {
       if (!requested.plan || !noticeDone || started.plan) return;
@@ -331,4 +340,132 @@ if (appContent && mateGlow && mateFace && matePhone && mateCopy && mateNotificat
 
   window.addEventListener('scroll', revealMate, { passive: true });
   revealMate();
+}
+
+const partnerGlow = document.querySelector('.app-partner__glow');
+const partnerCoupon = document.querySelector('.app-partner__coupon');
+const partnerPhone = document.querySelector('.app-detail__phone--partner');
+const partnerCopy = document.querySelector('.app-detail__copy--partner');
+const partnerStores = document.querySelector('.app-partner__stores-mask');
+
+if (appContent && partnerGlow && partnerCoupon && partnerPhone && partnerCopy && partnerStores &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealAt = 5544;
+  const root = document.documentElement;
+  let hasRevealed = false;
+
+  gsap.set(partnerGlow, { autoAlpha: 0 });
+  gsap.set(partnerCoupon, { y: 20, autoAlpha: 0 });
+  gsap.set(partnerPhone, { y: 20, autoAlpha: 0 });
+  gsap.set(partnerCopy, { y: 16, autoAlpha: 0 });
+  gsap.set(partnerStores, { autoAlpha: 0 });
+
+  const revealPartner = () => {
+    if (hasRevealed || !mateFlowComplete || window.scrollY < revealAt) return;
+    hasRevealed = true;
+    window.removeEventListener('scroll', revealPartner);
+    window.removeEventListener('app:mate-flow-complete', revealPartner);
+
+    const previousOverflow = root.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    const previousScrollbarGutter = root.style.scrollbarGutter;
+    const impactTitle = document.querySelector('.app-outro h2');
+    const previousWillChange = appContent.style.willChange;
+    appContent.style.willChange = 'transform';
+    let revealComplete = false;
+    let advancing = false;
+    let lastWheelAt = -Infinity;
+    let touchStartY = 0;
+    let touchUsed = false;
+    const holdPosition = () => {
+      if (window.scrollY !== revealAt) window.scrollTo(0, revealAt);
+    };
+    const removeHold = () => {
+      window.removeEventListener('scroll', holdPosition);
+      document.removeEventListener('wheel', handleWheel, true);
+      document.removeEventListener('touchstart', handleTouchStart, true);
+      document.removeEventListener('touchmove', handleTouchMove, true);
+      document.removeEventListener('keydown', handleKeydown, true);
+      root.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      root.style.scrollbarGutter = previousScrollbarGutter;
+    };
+    const advanceToImpact = () => {
+      if (advancing) return;
+      advancing = true;
+      const titleTop = impactTitle.getBoundingClientRect().top + window.scrollY;
+      const targetY = Math.min(
+        document.documentElement.scrollHeight - window.innerHeight,
+        Math.max(revealAt, titleTop - (window.innerHeight - impactTitle.offsetHeight) / 2),
+      );
+      const initialY = Number(gsap.getProperty(appContent, 'y')) || 0;
+      gsap.to(appContent, {
+        y: initialY - (targetY - revealAt),
+        duration: 0.4,
+        ease: 'power2.in',
+        force3D: true,
+        onComplete: () => {
+          removeHold();
+          root.style.scrollBehavior = 'auto';
+          window.scrollTo(0, targetY);
+          gsap.set(appContent, { y: initialY });
+          ScrollTrigger.update();
+          appContent.style.willChange = previousWillChange;
+          root.style.scrollBehavior = previousScrollBehavior;
+        },
+      });
+    };
+    const countScroll = () => {
+      if (!revealComplete || advancing) return;
+      advanceToImpact();
+    };
+    const handleWheel = (event) => {
+      event.preventDefault();
+      if (event.deltaY <= 0) return;
+      const now = performance.now();
+      const isNewScroll = now - lastWheelAt >= 240;
+      lastWheelAt = now;
+      if (isNewScroll) countScroll();
+    };
+    const handleTouchStart = (event) => {
+      touchStartY = event.touches[0]?.clientY ?? 0;
+      touchUsed = false;
+    };
+    const handleTouchMove = (event) => {
+      event.preventDefault();
+      if (touchUsed || (event.touches[0]?.clientY ?? touchStartY) >= touchStartY) return;
+      touchUsed = true;
+      countScroll();
+    };
+    const handleKeydown = (event) => {
+      if (!['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) return;
+      event.preventDefault();
+      if (!event.repeat && ['ArrowDown', 'PageDown', 'End', ' '].includes(event.key)) countScroll();
+    };
+
+    root.style.scrollBehavior = 'auto';
+    root.style.scrollbarGutter = 'stable';
+    window.scrollTo(0, revealAt);
+    root.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('scroll', holdPosition, { passive: true });
+    document.addEventListener('wheel', handleWheel, { passive: false, capture: true });
+    document.addEventListener('touchstart', handleTouchStart, { passive: true, capture: true });
+    document.addEventListener('touchmove', handleTouchMove, { passive: false, capture: true });
+    document.addEventListener('keydown', handleKeydown, true);
+
+    gsap.timeline({
+      onComplete: () => { revealComplete = true; },
+    })
+      .to(partnerGlow, { autoAlpha: 0.2, duration: 0.4, ease: 'power2.out' }, 0)
+      .to(partnerCoupon, { y: 0, autoAlpha: 0.65, duration: 0.4, ease: 'power2.out' }, 0)
+      .to(partnerPhone, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, 0.4)
+      .to(partnerCopy, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, 0.8)
+      .to(partnerStores, { autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, 1.2);
+  };
+
+  window.addEventListener('scroll', revealPartner, { passive: true });
+  window.addEventListener('app:mate-flow-complete', revealPartner);
+  revealPartner();
 }

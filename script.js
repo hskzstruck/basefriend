@@ -284,7 +284,8 @@ if (serviceIntro && !reducedMotion.matches) {
       .fromTo(text, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.23, ease: 'none' }, 0)
       .fromTo(art, { y: 24 }, { y: 0, duration: 0.23, ease: 'power2.out' }, 0.23)
       .fromTo(art, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.23, ease: 'none' }, 0.23)
-      .fromTo(glow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.23, ease: 'none' }, 0.23);
+      .fromTo(glow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.23, ease: 'none' }, 0.23)
+      .call(() => { if (!reveal.reversed()) art.classList.add('is-floating'); }, null, 0.46);
 
     const trigger = ScrollTrigger.create({
       trigger: triggerElement,
@@ -303,6 +304,7 @@ if (serviceIntro && !reducedMotion.matches) {
       },
       onLeaveBack() {
         waiting = false;
+        art.classList.remove('is-floating');
         reveal.reverse();
       },
     });
@@ -311,6 +313,7 @@ if (serviceIntro && !reducedMotion.matches) {
       reveal,
       cleanup() {
         waiting = false;
+        art.classList.remove('is-floating');
         if (precedingReveal) precedingReveal.eventCallback('onComplete', null);
         trigger.kill();
         reveal.kill();
@@ -327,7 +330,10 @@ if (serviceIntro && !reducedMotion.matches) {
     const appPhone = serviceIntro.querySelector('.service-app__phone');
     const appGlow = serviceIntro.querySelector('.service-app__glow');
 
-    const reveal = gsap.timeline({ paused: true });
+    const reveal = gsap.timeline({
+      paused: true,
+      onComplete: () => appPhone.classList.add('is-floating'),
+    });
     reveal
       .fromTo(appHeading, { y: 24 }, {
         y: 0,
@@ -367,6 +373,7 @@ if (serviceIntro && !reducedMotion.matches) {
         reveal.timeScale(1).play();
       },
       onLeaveBack() {
+        appPhone.classList.remove('is-floating');
         reveal.timeScale(4).reverse();
       },
     });
@@ -383,6 +390,7 @@ if (serviceIntro && !reducedMotion.matches) {
     );
 
     return () => {
+      appPhone.classList.remove('is-floating');
       partnershipBlock.cleanup();
       eventBlock.cleanup();
       trigger.kill();
@@ -391,12 +399,15 @@ if (serviceIntro && !reducedMotion.matches) {
   });
 
   serviceMedia.add('(max-width: 1308px)', () => {
+    const appPhone = serviceIntro.querySelector('.service-app__phone');
+    appPhone.classList.add('is-floating');
     const event = serviceIntro.querySelector('.service-event');
     const partnership = serviceIntro.querySelector('.service-partnership');
     const eventBlock = animateServiceBlock(event, event);
     const partnershipBlock = animateServiceBlock(partnership, partnership, undefined, eventBlock.reveal);
 
     return () => {
+      appPhone.classList.remove('is-floating');
       partnershipBlock.cleanup();
       eventBlock.cleanup();
     };
