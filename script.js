@@ -4,7 +4,9 @@ const header = document.querySelector('.site-header');
 const stage = document.querySelector('.hero-stage');
 const hero = document.querySelector('.hero');
 const video = document.querySelector('.hero__video');
+const heroVeil = document.querySelector('.hero__veil');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const heroTitle = document.querySelector('.hero__title');
 const heroRatio = 1836 / 874;
 let heroScrollTrigger;
 const videoPlayhead = { time: 0 };
@@ -67,6 +69,66 @@ ScrollTrigger.create({
     else showHeader();
   },
 });
+
+const heroTitleLines = [...heroTitle.querySelectorAll('.hero__title-line')];
+const hangulInitials = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
+const hangulVowelSteps = {
+  9: [8, 9], 10: [8, 9, 10], 11: [8, 11],
+  14: [13, 14], 15: [13, 14, 15], 16: [13, 16], 19: [18, 19],
+};
+
+function hangulTypingStates(character) {
+  const code = character.codePointAt(0) - 0xac00;
+  if (code < 0 || code > 11171) return [character];
+  const initial = Math.floor(code / 588);
+  const vowel = Math.floor(code % 588 / 28);
+  const final = code % 28;
+  const states = [hangulInitials[initial]];
+  (hangulVowelSteps[vowel] ?? [vowel]).forEach((step) => {
+    states.push(String.fromCodePoint(0xac00 + (initial * 21 + step) * 28));
+  });
+  if (final) states.push(character);
+  return states;
+}
+
+if (reducedMotion.matches) {
+  hero.classList.remove('hero--intro');
+  heroTitle.classList.remove('is-typing');
+} else {
+  const typingSteps = [];
+  heroTitleLines.forEach((line, lineIndex) => {
+    let completed = '';
+    const fullText = line.querySelector('.hero__title-reference').textContent;
+    for (const character of fullText) {
+      hangulTypingStates(character).forEach((state) => {
+        typingSteps.push({ lineIndex, text: completed + state });
+      });
+      completed += character;
+    }
+  });
+
+  gsap.set([video, heroVeil], { autoAlpha: 0 });
+  gsap.set(heroTitle, { color: '#121212' });
+  const typing = gsap.timeline({ delay: 0.2 });
+  typingSteps.forEach((step, index) => {
+    typing.call(() => {
+      heroTitleLines.forEach((line, lineIndex) => {
+        line.classList.toggle('is-active', lineIndex === step.lineIndex);
+      });
+      heroTitleLines[step.lineIndex].querySelector('.hero__title-typing').textContent = step.text;
+    }, null, index * 0.06);
+  });
+
+  const revealAt = typingSteps.length * 0.06 + 0.12;
+  typing.to(heroTitle, { color: '#fff', duration: 0.55, ease: 'power1.inOut' }, revealAt)
+    .to([video, heroVeil], { autoAlpha: 1, duration: 0.55, ease: 'power1.inOut' }, revealAt)
+    .call(() => {
+      heroTitleLines.forEach((line) => { line.querySelector('.hero__title-typing').textContent = ''; });
+      heroTitleLines.forEach((line) => line.classList.remove('is-active'));
+      heroTitle.classList.remove('is-typing');
+      hero.classList.remove('hero--intro');
+    });
+}
 
 const sizes = heroSizes();
 gsap.set(hero, {

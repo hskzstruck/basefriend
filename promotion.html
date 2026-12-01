@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>제휴 | Base Friend</title>
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./public/vendor/gsap.min.js" defer></script>
+    <script src="./public/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./promotion.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -20,9 +23,106 @@
         </nav>
       </div>
     </header>
-    <main class="page-placeholder">
-      <h1>제휴</h1>
-      <p>제휴 페이지를 준비 중입니다.</p>
+
+    <main class="promotion-page">
+      <div class="promotion-hero-stage">
+        <section class="promotion-hero" aria-labelledby="promotion-title">
+          <h1 id="promotion-title">제휴 서비스로<br /><span>모두</span>가 웃을 수 있게</h1>
+          <img class="promotion-hero__line" src="./public/assets/promotion-hero-line.png" alt="" width="1869" height="503" />
+          <img class="promotion-hero__face promotion-hero__face--glasses" src="./public/assets/promotion-hero-face-glasses.png" alt="" width="341" height="341" />
+          <img class="promotion-hero__face promotion-hero__face--cap" src="./public/assets/promotion-hero-face-cap.png" alt="" width="188" height="188" />
+          <img class="promotion-hero__face promotion-hero__face--hat" src="./public/assets/promotion-hero-face-hat.png" alt="" width="294" height="294" />
+          <img class="promotion-hero__face promotion-hero__face--curly" src="./public/assets/promotion-hero-face-curly.png" alt="" width="209" height="209" />
+        </section>
+      </div>
+
+      <div class="promotion-intro-stage">
+      <section class="promotion-intro" aria-labelledby="promotion-intro-title">
+        <img class="promotion-intro__glow" src="./public/assets/promotion-intro-glow.svg" alt="" width="1003" height="980" />
+        <div class="promotion-intro__copy">
+          <h2 id="promotion-intro-title">가게 매출에, 홍보에, 관리까지...<br />고민이 많으시죠?</h2>
+          <p>운영의 모든 요소가 유기적으로 연결되는 지금,<br />요소 중 하나라도 빠지면 매끄럽게 굴러가지 않아요.<br /><br />베이스프렌드의 제휴 서비스는 그 요소들의 관계를 면밀히 검토해<br />하나로 묶여 굴러가도록 설계되어 가게 운영에 유의미한 도움을 줍니다.<br /><br />베이스프렌드의 제휴 프로세스를 확인해 보세요.</p>
+        </div>
+        <img class="promotion-intro__memoji" src="./public/assets/promotion-intro-memoji.png" alt="" width="402" height="482" />
+        <div class="promotion-intro__cards" aria-label="제휴 가게 인사이트 예시">
+          <article class="promotion-card promotion-card--hotel">
+            <img class="promotion-card__photo" src="./public/assets/promotion-card-hotel.png" alt="편안호텔 실내" width="224" height="143" />
+            <img class="promotion-card__icon" src="./public/assets/promotion-card-icon.png" alt="" width="24" height="24" />
+            <div class="promotion-card__content">
+              <h3>편안호텔</h3>
+              <div class="promotion-card__metric"><span>전주 대비 수익</span><strong>+7.6%</strong></div>
+              <div class="promotion-card__metric"><span>노출</span><strong>225 <small>(+4.7%)</small></strong></div>
+              <p class="promotion-card__insight-title">AI 인사이트 요약</p>
+              <p class="promotion-card__insight">노출과 수익이 정비례를 그리며 안정적으로 성장 중이에요. 차별점 어필로 노출을 더 늘려보세요.</p>
+            </div>
+          </article>
+          <article class="promotion-card promotion-card--cafe">
+            <img class="promotion-card__photo" src="./public/assets/promotion-card-cafe.png" alt="카페소프트 매장" width="243" height="155" />
+            <img class="promotion-card__icon" src="./public/assets/promotion-card-icon.png" alt="" width="24" height="24" />
+            <div class="promotion-card__content">
+              <h3>카페소프트</h3>
+              <div class="promotion-card__metric"><span>전주 대비 수익</span><strong>+13.4%</strong></div>
+              <div class="promotion-card__metric"><span>노출</span><strong>450 <small>(+7.2%)</small></strong></div>
+              <p class="promotion-card__insight-title">AI 인사이트 요약</p>
+              <p class="promotion-card__insight">전주 대비 노출이 큰 폭으로 상승했고, 수익도 그에 맞춰 성장했어요. 앞으로도 좋은 전망이 예상돼요.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      </div>
+
+      <div class="promotion-process-stage">
+      <section class="promotion-process" aria-labelledby="promotion-process-title">
+        <img class="promotion-process__glow" src="./public/assets/promotion-process-glow.svg" alt="" width="847" height="827" />
+        <div class="promotion-process__steps" aria-label="제휴 프로세스 단계">
+          <span>플랫폼에 등록</span><img src="./public/assets/promotion-process-arrow.svg" alt="" width="13" height="22" />
+          <span>고객 노출</span><img src="./public/assets/promotion-process-arrow.svg" alt="" width="13" height="22" />
+          <span>유의미한 매출 상승</span><img src="./public/assets/promotion-process-arrow.svg" alt="" width="13" height="22" />
+          <span>안정적 고객 유치</span>
+        </div>
+        <div class="promotion-process__chart" role="img" aria-label="제휴 등록 후 고객 수 46% 증가">
+          <img src="./public/assets/promotion-process-graph.svg" alt="" width="357" height="224" />
+          <span class="promotion-process__chart-label promotion-process__chart-label--y">고객 수</span>
+          <span class="promotion-process__chart-label promotion-process__chart-label--before">등록 전</span>
+          <span class="promotion-process__chart-label promotion-process__chart-label--after">등록 후</span>
+          <span class="promotion-process__chart-label promotion-process__chart-label--growth">46% 증가</span>
+          <svg class="promotion-process__growth-line" width="116" height="69" viewBox="0 0 116 69" aria-hidden="true">
+            <line x1="0" y1="69" x2="116" y2="0" stroke="#AA2222" stroke-width="1.5" stroke-dasharray="4 4" />
+          </svg>
+          <span class="promotion-process__bar promotion-process__bar--before"></span>
+          <span class="promotion-process__bar promotion-process__bar--after"></span>
+        </div>
+        <div class="promotion-process__copy">
+          <h2 id="promotion-process-title">베이스프렌드의 제휴 프로세스</h2>
+          <p>매출 상승으로 이어지는 견고한 프로세스,<br />파워는 곧 통계로 증명됩니다.<br /><br />나에게 꼭 맞는 방법으로 가게를 관리해 보세요.<br />동네를 대표하는 맛집으로 성장할 수 있어요.</p>
+        </div>
+        <img class="promotion-process__gear" src="./public/assets/promotion-process-gear.png" alt="" width="470" height="563" />
+      </section>
+      </div>
+
+      <section class="promotion-contact" aria-labelledby="promotion-contact-title">
+        <h2 id="promotion-contact-title">저희는 항상 열려 있습니다.<br /><span>내 가게의 <em>매력</em>을 마음껏 뽐내보세요!</span></h2>
+        <img class="promotion-contact__wave promotion-contact__wave--rose" src="./public/assets/promotion-outro-wave-rose.svg" alt="" width="1920" height="780" />
+        <img class="promotion-contact__wave promotion-contact__wave--blue" src="./public/assets/promotion-outro-wave-blue.svg" alt="" width="1920" height="695" />
+        <img class="promotion-contact__face promotion-contact__face--blue" src="./public/assets/promotion-outro-face-blue.png" alt="" width="276" height="331" />
+        <img class="promotion-contact__face promotion-contact__face--pink" src="./public/assets/promotion-outro-face-pink.png" alt="" width="307" height="368" />
+        <img class="promotion-contact__face promotion-contact__face--phone" src="./public/assets/promotion-outro-face-phone.png" alt="" width="272" height="326" />
+        <div class="promotion-contact__form">
+          <p>이메일과 문의 내용을 보내주시면<br />베이스프렌드에서 검토 후 회신해요.</p>
+          <textarea aria-label="문의 내용" placeholder="문의 내용을 입력해주세요."></textarea>
+          <input type="email" aria-label="이메일" placeholder="이메일을 입력해주세요." />
+        </div>
+        <button class="promotion-contact__button" type="button">제휴 문의하기</button>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <img class="site-footer__logo" src="./public/assets/footer-logo.svg" alt="Base Friend" width="216" height="36" />
+        <p class="site-footer__copyright">© 2026 BaseFriend All rights reserved.</p>
+        <div class="site-footer__contact"><a href="mailto:basefriend@ggggg.com">MAIL basefriend@ggggg.com</a><a href="tel:0510000000">TEL 051-000-0000</a></div>
+        <div class="site-footer__legal"><span>이용약관</span><span>개인정보처리방침</span></div>
+      </div>
+    </footer>
   </body>
 </html>

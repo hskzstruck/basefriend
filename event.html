@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EVENT | Base Friend</title>
   <link rel="stylesheet" href="./styles.css" />
+  <script src="./public/vendor/gsap.min.js" defer></script>
+  <script src="./public/vendor/ScrollTrigger.min.js" defer></script>
   <script src="./event.js" defer></script>
 </head>
 <body>
@@ -24,17 +26,41 @@
 
   <main class="event-page">
     <div class="event-canvas">
-      <section class="event-hero" aria-labelledby="event-hero-title">
-        <h1 id="event-hero-title">피부로 직접 느끼는<br /><span class="event-hero__second-line"><em>오프라인</em> 이벤트</span></h1>
-        <img src="./public/assets/event-hero.png" alt="베이스프렌드 오프라인 이벤트 현장" width="1052" height="592" />
-      </section>
+      <div class="event-hero-scroll">
+        <section class="event-hero" aria-labelledby="event-hero-title">
+          <h1 id="event-hero-title">피부로 직접 느끼는<br /><span class="event-hero__second-line"><em>오프라인</em> 이벤트</span></h1>
+          <div class="event-hero__media">
+            <video class="event-hero__video" muted playsinline preload="auto" poster="./public/assets/event-hero.png" aria-label="베이스프렌드 야구공 마스코트 오프라인 이벤트 영상">
+              <source src="./public/assets/event-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </section>
+      </div>
 
+      <div class="event-content">
+      <div class="event-intro-scroll">
       <section class="event-intro" aria-labelledby="event-intro-title">
         <div class="event-intro__glow event-intro__glow--left" aria-hidden="true"></div>
         <div class="event-intro__glow event-intro__glow--right" aria-hidden="true"></div>
-        <img class="event-intro__memoji" src="./public/assets/event-memoji-original.png" alt="" width="219" height="259" />
-        <p class="event-intro__bubble event-intro__bubble--first">요즘에는 전부 다 팝업을 열던데... 여기는 없나?</p>
-        <p class="event-intro__bubble event-intro__bubble--second">그리고 굿즈 같은 것도 내서 자랑도 하던데...</p>
+        <div class="event-intro__memoji-float">
+          <img class="event-intro__memoji" src="./public/assets/event-memoji-original.png" alt="" width="219" height="259" />
+        </div>
+        <div class="event-intro__speech event-intro__speech--first">
+          <div class="event-intro__speech-inner">
+            <div class="event-intro__bubble" aria-hidden="true"></div>
+            <img class="event-intro__dot event-intro__dot--first-large" src="./public/assets/event-bubble-dot-large.svg" alt="" width="35" height="35" />
+            <img class="event-intro__dot event-intro__dot--first-small" src="./public/assets/event-bubble-dot-small.svg" alt="" width="22" height="22" />
+          </div>
+          <p class="event-intro__bubble-text">요즘에는 전부 다 팝업을 열던데... 여기는 없나?</p>
+        </div>
+        <div class="event-intro__speech event-intro__speech--second">
+          <div class="event-intro__speech-inner">
+            <div class="event-intro__bubble" aria-hidden="true"></div>
+            <img class="event-intro__dot event-intro__dot--second-large" src="./public/assets/event-bubble-dot-large.svg" alt="" width="35" height="35" />
+            <img class="event-intro__dot event-intro__dot--second-small" src="./public/assets/event-bubble-dot-small.svg" alt="" width="22" height="22" />
+          </div>
+          <p class="event-intro__bubble-text">그리고 굿즈 같은 것도 내서 자랑도 하던데...</p>
+        </div>
         <img class="event-intro__merch" src="./public/assets/event-merch.png" alt="베이스프렌드 굿즈" width="520" height="388" />
         <div class="event-intro__copy">
           <h2 id="event-intro-title">베이스프렌드만의 팝업,<br />당연히 있습니다.</h2>
@@ -42,8 +68,11 @@
         </div>
         <img class="event-intro__exterior" src="./public/assets/event-popup-exterior.png" alt="베이스프렌드 팝업스토어 외관" width="532" height="388" />
       </section>
+      </div>
 
+      <div class="event-after-intro">
       <section class="event-guide" aria-label="행사안내">
+        <div class="event-guide__scene">
         <div class="event-guide__store-decor" aria-hidden="true"><img src="./public/assets/event-store-original.png" alt="" width="728" height="728" /></div>
         <div class="event-guide__balloon-decor" aria-hidden="true"><img src="./public/assets/event-balloon-cutout.png" alt="" width="540" height="405" /></div>
         <div class="event-guide__content">
@@ -74,22 +103,31 @@
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       <section class="event-outro" aria-labelledby="event-outro-title">
           <img class="event-outro__glow event-outro__glow--right" src="./public/assets/event-outro-glow-right.svg" alt="" width="1503" height="1468" />
           <img class="event-outro__glow event-outro__glow--left" src="./public/assets/event-outro-glow-left.svg" alt="" width="1503" height="1468" />
+        <div class="event-outro__scene">
           <h2 id="event-outro-title">베이스프렌드는<br /><span class="event-outro__title-line">항상 <em>가까운 곳</em>에</span></h2>
         <div class="event-outro__gallery" aria-label="베이스프렌드 이벤트 사진">
-            <img src="./public/assets/event-gallery-fan.png" alt="야구 팬들의 즐거운 순간" width="281" height="353" />
-            <img src="./public/assets/event-gallery-popup.png" alt="팝업 이벤트 현장" width="264" height="353" />
-            <img src="./public/assets/event-gallery-friends.png" alt="함께 즐기는 친구들" width="264" height="353" />
-            <img src="./public/assets/event-gallery-merch.png" alt="베이스프렌드 굿즈" width="264" height="353" />
-            <img src="./public/assets/event-gallery-phones.png" alt="베이스프렌드 이벤트 체험" width="264" height="353" />
+          <div class="event-outro__gallery-track">
+            <div class="event-outro__gallery-set">
+              <img src="./public/assets/event-gallery-fan.png" alt="야구 팬들의 즐거운 순간" width="281" height="353" />
+              <img src="./public/assets/event-gallery-popup.png" alt="팝업 이벤트 현장" width="264" height="353" />
+              <img src="./public/assets/event-gallery-friends.png" alt="함께 즐기는 친구들" width="264" height="353" />
+              <img src="./public/assets/event-gallery-merch.png" alt="베이스프렌드 굿즈" width="264" height="353" />
+              <img src="./public/assets/event-gallery-phones.png" alt="베이스프렌드 이벤트 체험" width="264" height="353" />
+            </div>
+          </div>
         </div>
         <p class="event-outro__description">베이스프렌드는 오프라인 이벤트를 통해<br />단순한 경험을 넘어서,<br />본인의 개성과 주변과의 결속을 다지는<br />건강한 커뮤니케이션을 지향합니다.</p>
           <p class="event-outro__closing">지금, 당신도 <span>베이스프렌드</span>와 <strong>‘친구’</strong> 가 되어 보세요.</p>
+        </div>
       </section>
+      </div>
+      </div>
     </div>
   </main>
 
