@@ -7,6 +7,7 @@ const promotionIntroCopy = document.querySelector('.promotion-intro__copy');
 const promotionIntroMemoji = document.querySelector('.promotion-intro__memoji');
 const promotionIntroGlow = document.querySelector('.promotion-intro__glow');
 const promotionIntroCards = document.querySelector('.promotion-intro__cards');
+const promotionProcessStage = document.querySelector('.promotion-process-stage');
 const promotionProcess = document.querySelector('.promotion-process');
 const promotionContactFaces = [...document.querySelectorAll('.promotion-contact__face')];
 const promotionReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -128,7 +129,7 @@ if (!promotionReducedMotion.matches) {
     .to(processGrowthLabel, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'power2.out' }, 1.76);
 
   ScrollTrigger.create({
-    trigger: promotionProcess,
+    trigger: promotionProcessStage,
     start: () => window.innerWidth > 800 ? 'top top' : 'top 60%',
     onEnter() {
       processReveal.timeScale(1).play();
