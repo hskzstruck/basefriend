@@ -8,6 +8,14 @@
 
 @font-face {
   font-family: Pretendard;
+  src: url("./public/assets/Pretendard-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Pretendard;
   src: url("./public/assets/Pretendard-Medium.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
@@ -701,8 +709,10 @@ main { padding-top: var(--header-height); }
 .app-hero__phone { z-index: 0; display: block; width: 35.29%; }
 .app-hero__phone--left { top: 11.22%; left: 1.5%; }
 .app-hero__phone--right { top: 10.4%; left: 63.21%; }
+.app-hero__phone--right .app-hero__phone-screen { top: 2.3%; left: 6.8%; width: 89.36%; }
 .app-hero__phone--center { z-index: 1; top: 1.65%; left: 27.93%; width: 43.09%; }
 .app-hero__phone-screen { position: absolute; top: 2.5%; left: 5.3%; width: 89.55%; height: auto; }
+.app-hero__phone--center .app-hero__phone-screen { width: 89.22%; }
 .app-hero__phone-shell { position: relative; display: block; width: 100%; height: auto; }
 
 .app-content {
@@ -755,6 +765,8 @@ main { padding-top: var(--header-height); }
 }
 .app-detail__phone img { position: relative; display: block; width: 100%; height: 100%; }
 .app-detail__phone .app-detail__phone-screen { position: absolute; top: 9px; left: 13px; width: 260px; height: 566px; border-radius: 35px; }
+.app-detail__phone--mate .app-detail__phone-screen { top: 10px; left: 11px; height: 565px; }
+.app-detail__phone--partner .app-detail__phone-screen { top: 10px; height: 565px; }
 .app-detail__phone .app-detail__phone-shell { z-index: 1; }
 .app-detail__phone--route { top: 58px; left: calc(50% - 369px); }
 .app-detail__phone--mate { top: 839px; left: calc(50% - 369px); }
@@ -873,7 +885,7 @@ main { padding-top: var(--header-height); }
 .app-outro::before { top: 2643px; left: calc(50% - 1100px); background: radial-gradient(ellipse, #ffd3d9 0, #ffedf1 54%, transparent 75%); }
 .app-outro::after { top: 2543px; left: calc(50% + 120px); background: radial-gradient(ellipse, #dceefa 0, #eff9ff 54%, transparent 75%); }
 .app-outro__phone { position: absolute; z-index: 1; top: 2712px; left: calc(50% + 211px); width: 287px; height: 586px; }
-.app-outro__screen { position: absolute; top: 15px; left: 15px; width: 257px; height: 557px; }
+.app-outro__screen { position: absolute; top: 15px; left: 15px; width: 256px; height: 557px; }
 .app-outro__shell { position: relative; width: 287px; height: 586px; }
 .app-outro h2 { position: absolute; z-index: 1; top: 2881px; left: calc(50% - 369px); margin: 0; font-family: Recipekorea, Pretendard, sans-serif; font-weight: 500; line-height: 1.5; white-space: nowrap; }
 .app-outro h2 span, .app-outro h2 strong { display: block; font-weight: inherit; }
@@ -1529,25 +1541,26 @@ main { padding-top: var(--header-height); }
 .promotion-contact__face--pink { top: 150px; left: 1512px; width: 307px; height: 368px; transform: rotate(9.64deg); }
 .promotion-contact__face--phone { top: 534px; left: 1365px; width: 272px; height: 326px; transform: rotate(-12.75deg); }
 .promotion-contact__form {
-  position: absolute; z-index: 2; top: 344px; left: 629px; width: 661px; height: 372px;
+  position: absolute; z-index: 2; top: 344px; left: 629px; width: 631px; height: 355px;
   border-radius: 50px; background: #fff; box-shadow: 0 0 40px 10px #a3a4c0;
 }
-.promotion-contact__form p { position: absolute; top: 32px; left: 43px; margin: 0; color: #121212; font-size: 24px; font-weight: 600; line-height: 1.4; }
+.promotion-contact__form p { position: absolute; top: 31px; left: 41px; margin: 0; color: #121212; font-size: 24px; font-weight: 600; line-height: 1.4; }
 .promotion-contact__form textarea {
-  position: absolute; top: 116px; left: 34px; width: 593px; height: 174px;
-  padding: 24px 30px; resize: none; border: 0; border-radius: 30px; outline-color: #aa2222;
-  background: #f5f5f5; color: #121212; font: 500 20px/1.4 Pretendard, sans-serif;
+  position: absolute; top: 115px; left: 32px; width: 566px; height: 166px;
+  padding: 21px 29px; resize: none; border: 0; border-radius: 30px; outline: none;
+  background: #f5f5f5; color: #121212; font: 400 20px/1.4 Pretendard, sans-serif;
 }
 .promotion-contact__form input {
-  position: absolute; top: 312px; left: 48px; width: 560px; height: 34px;
-  padding: 0; border: 0; outline-color: #aa2222; background: transparent;
-  color: #121212; font: 500 20px/1.4 Pretendard, sans-serif;
+  position: absolute; top: 300px; left: 46px; width: 539px; height: 28px;
+  padding: 0; border: 0; outline: none; background: transparent;
+  color: #121212; font: 400 20px/1.4 Pretendard, sans-serif;
 }
-.promotion-contact__form textarea::placeholder, .promotion-contact__form input::placeholder { color: #cacaca; opacity: 1; }
+.promotion-contact__form textarea, .promotion-contact__form input { z-index: 3; pointer-events: auto; caret-color: #aa2222; }
+.promotion-contact__form textarea::placeholder, .promotion-contact__form input::placeholder { color: #cacaca; font-weight: 500; opacity: 1; }
 .promotion-contact__button {
-  position: absolute; z-index: 2; top: 764px; left: 831px; width: 258px; height: 75px;
-  border: 0; border-radius: 30px; background: #fff; color: #3f3f3f;
-  font: 700 24px Pretendard, sans-serif; cursor: pointer;
+  position: absolute; z-index: 2; top: 740px; left: 843px; width: 213px; height: 62px;
+  border: 0; border-radius: 25px; background: #fff; color: #3f3f3f;
+  font: 700 20px Pretendard, sans-serif; cursor: pointer;
 }
 
 @media (max-width: 800px) {
