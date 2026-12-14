@@ -13,14 +13,16 @@ const promotionContactFaces = [...document.querySelectorAll('.promotion-contact_
 const promotionReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (!promotionReducedMotion.matches) {
-  promotionContactFaces.forEach((face, index) => {
-    gsap.to(face, {
-      y: [-20, 17, -23][index],
-      duration: [2.4, 2.8, 2.6][index],
-      delay: [0, 0.35, 0.7][index],
-      ease: 'sine.inOut',
-      repeat: -1,
-      yoyo: true,
+  gsap.matchMedia().add('(min-width: 601px)', () => {
+    promotionContactFaces.forEach((face, index) => {
+      gsap.to(face, {
+        y: [-20, 17, -23][index],
+        duration: [2.4, 2.8, 2.6][index],
+        delay: [0, 0.35, 0.7][index],
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
+      });
     });
   });
 

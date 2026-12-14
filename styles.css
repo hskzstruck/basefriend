@@ -107,6 +107,7 @@ main { padding-top: var(--header-height); }
   transition: color 300ms ease-in-out;
 }
 .site-nav a:hover, .site-nav a:focus-visible { color: #aa2222; }
+.site-menu-toggle { display: none; }
 
 .hero-stage {
   position: relative;
@@ -775,10 +776,6 @@ main { padding-top: var(--header-height); }
 .app-detail__copy--route { top: 152px; }
 .app-detail__copy--mate { top: 933px; }
 .app-detail__copy--partner { top: 1903px; }
-.app-detail--partner > .app-partner__coupon,
-.app-detail--partner > .app-detail__phone--partner,
-.app-detail--partner > .app-detail__copy--partner { visibility: hidden; }
-.app-detail--partner > .app-partner__glow { opacity: 0; }
 .app-detail__heading { margin: 0 0 22px 3px; font-weight: 700; line-height: 1.3; }
 .app-detail__heading span, .app-detail__heading strong { display: block; white-space: nowrap; }
 .app-detail__heading span { font-size: 24px; }
@@ -865,9 +862,9 @@ main { padding-top: var(--header-height); }
 .app-mate__plan-actions span { display: flex; align-items: center; justify-content: center; width: 124px; height: 35px; border-radius: 20px; background: #26344a; color: #fff; font-size: 13px; font-weight: 500; line-height: 15px; letter-spacing: -.39px; }
 .app-mate__chat { top: 1564px; left: calc(50% - 23px); width: 424px; height: 201px; }
 .app-mate__chat p { position: absolute; top: 0; left: 160px; margin: 0; color: #7d7d7d; font-size: 18px; font-weight: 500; line-height: 27px; white-space: nowrap; }
-.app-mate__chat-out, .app-mate__chat-in { position: absolute; display: flex; align-items: center; justify-content: center; height: 63px; font-size: 18px; font-weight: 500; white-space: nowrap; }
-.app-mate__chat-out { top: 52px; left: 130px; width: 339px; color: #fff; }
-.app-mate__chat-in { top: 138px; left: 50px; width: 296px; color: #000; }
+.app-mate__chat-out, .app-mate__chat-in { position: absolute; display: flex; align-items: center; justify-content: center; width: 339px; height: 63px; font-size: 19px; font-weight: 500; white-space: nowrap; }
+.app-mate__chat-out { top: 52px; left: 130px; color: #fff; }
+.app-mate__chat-in { top: 138px; left: 50px; color: #000; }
 .app-mate__chat-out i, .app-mate__chat-in i { position: absolute; inset: 0; z-index: 0; border-radius: 35px; }
 .app-mate__chat-out i { border-top-right-radius: 0; background: #aa2222; }
 .app-mate__chat-in i { border-top-left-radius: 0; background: #e5e5e5; }
@@ -901,7 +898,7 @@ main { padding-top: var(--header-height); }
   .app-route__map { position: absolute; top: 220px; left: -220px; width: 620px; height: 695px; }
   .app-detail--route::before { top: 260px; left: calc(50% - 543px); width: 400px; height: 400px; }
   .app-mate__glow { position: absolute; top: 60px; left: calc(50% - 503px); width: 360px; height: 360px; }
-  .app-partner__glow { top: 530px; left: calc(50% - 573px); width: 430px; height: 430px; }
+  .app-partner__glow { position: absolute; top: 530px; left: calc(50% - 573px); width: 430px; height: 430px; }
   .app-detail__copy { order: 0; width: min(100%, 620px); }
   .app-detail__phone { order: 1; margin: 30px 0 0; }
   .app-detail__copy p { white-space: normal; }
@@ -926,8 +923,11 @@ main { padding-top: var(--header-height); }
   .app-outro__badges { order: 2; }
 }
 @media (max-width: 600px) {
-  .app-content { padding: 25px 20px 55px; }
+  .app-content { padding: 25px 20px 20px; }
   .app-detail { padding-bottom: 65px; }
+  .app-detail--mate { padding-bottom: 84px; }
+  .app-detail--partner { padding-top: 10px; padding-bottom: 25px; }
+  .app-outro { padding-top: 45px; padding-bottom: 20px; }
   .app-detail__heading span { font-size: 21px; }
   .app-detail__heading strong { font-size: clamp(24px, 6vw, 32px); }
   .app-detail__copy p { font-size: 16px; line-height: 1.65; }
@@ -945,9 +945,9 @@ main { padding-top: var(--header-height); }
   .app-mate__plan-actions { right: 13px; }
   .app-mate__plan-actions span { width: 105px; font-size: 11px; }
   .app-mate__chat p { left: 50%; transform: translateX(-50%); font-size: 15px; }
-  .app-mate__chat-out, .app-mate__chat-in { font-size: 13px; }
-  .app-mate__chat-out { right: 0; left: auto; width: min(calc(100% - 22px), 339px); }
-  .app-mate__chat-in { width: min(78%, 296px); }
+  .app-mate__chat-out, .app-mate__chat-in { width: min(calc(100% - 22px), 339px); font-size: 16px; }
+  .app-mate__chat-out { right: 0; left: auto; }
+  .app-mate__chat-in { left: 0; }
   .app-partner__store span { font-size: 10px; }
   .app-partner__store strong { font-size: 12px; }
   .app-outro h2 span { font-size: clamp(24px, 6vw, 40px); }
@@ -1001,6 +1001,41 @@ main { padding-top: var(--header-height); }
   .site-nav a { font-size: 10px; }
   .hero-stage { min-height: 380px; }
   .hero__title { font-size: clamp(26px, 7vw, 38px); }
+}
+
+@media (max-width: 600px) {
+  .site-menu-toggle {
+    position: relative; z-index: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 5px;
+    width: 44px; height: 44px; padding: 0; border: 0;
+    background: transparent; cursor: pointer;
+  }
+  .site-menu-toggle span {
+    display: block; width: 24px; height: 2px; border-radius: 2px;
+    background: #121212; transition: transform .2s ease, opacity .2s ease;
+  }
+  .site-header.is-menu-open .site-menu-toggle span:first-child { transform: translateY(7px) rotate(45deg); }
+  .site-header.is-menu-open .site-menu-toggle span:nth-child(2) { opacity: 0; }
+  .site-header.is-menu-open .site-menu-toggle span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .site-header .site-nav {
+    position: absolute; top: 100%; right: 0; left: 0;
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px 20px 16px; border-top: 1px solid #eee;
+    background: rgb(255 255 255 / 60%); box-shadow: 0 14px 20px rgb(18 18 18 / 10%);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .site-header.is-menu-open .site-nav {
+    opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+  }
+  .site-header .site-nav a {
+    padding: 14px 4px; border-bottom: 1px solid #f1f1f1;
+    font-size: 16px; font-weight: 500;
+  }
+  .site-header .site-nav a:last-child { border-bottom: 0; }
+  .site-header .site-nav a[aria-current="page"] { color: #aa2222; }
 }
 
 @media (max-width: 920px) {
@@ -1418,6 +1453,11 @@ main { padding-top: var(--header-height); }
   .event-outro__closing { margin-top: 50px; font-size: 24px; line-height: 1.4; }
 }
 
+@media (max-width: 600px) {
+  .event-guide { padding-top: 130px; }
+  .event-outro { margin-top: -130px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .event-page { --event-hero-scroll: 0px; --event-intro-hold: 0px; }
   .event-hero h1 { opacity: 1; transform: none; }
@@ -1604,6 +1644,32 @@ main { padding-top: var(--header-height); }
   .promotion-contact__form textarea { top: 105px; left: 20px; width: calc(100% - 40px); height: 160px; padding: 20px; font-size: 16px; }
   .promotion-contact__form input { top: 286px; left: 25px; width: calc(100% - 50px); font-size: 16px; }
   .promotion-contact__button { position: relative; top: auto; left: auto; display: block; width: 230px; height: 65px; margin: 36px auto 0; font-size: 20px; }
+}
+
+@media (max-width: 600px) {
+  .promotion-page .promotion-contact__face { display: none; }
+  .promotion-intro__cards { height: 340px; min-height: 340px; }
+  .promotion-card--hotel { left: calc(50% - 165px); transform: rotate(-13.12deg) scale(.65); }
+  .promotion-card--cafe { left: calc(50% - 65px); transform: scale(.65); }
+  .promotion-process__steps { width: 160px; }
+  .promotion-process__steps span { width: 160px; height: 49px; font-size: 16px; }
+  .promotion-process__steps img { width: 10px; height: 18px; margin: 8px 0; }
+  .promotion-process__chart {
+    width: 357px; max-width: none; margin-bottom: -45px;
+    transform: scale(.8); transform-origin: top center;
+  }
+  .promotion-page .promotion-contact__wave { display: none; }
+  .promotion-contact::before, .promotion-contact::after {
+    position: absolute; z-index: 0; bottom: 0; width: 210%;
+    border-radius: 50% 50% 0 0 / 125px 125px 0 0;
+    content: ""; pointer-events: none;
+  }
+  .promotion-contact::before {
+    top: 235px; left: -105%; background: rgba(170, 34, 34, .2);
+  }
+  .promotion-contact::after {
+    top: 255px; right: -105%; background: rgba(88, 150, 224, .3);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
