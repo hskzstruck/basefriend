@@ -170,7 +170,7 @@ main { padding-top: var(--header-height); }
   letter-spacing: normal;
   text-align: center;
   white-space: pre;
-  transform: translateY(.235em);
+  transform: none;
 }
 
 .hero--intro .hero__title { color: #121212; }
@@ -1675,4 +1675,12 @@ main { padding-top: var(--header-height); }
 @media (prefers-reduced-motion: reduce) {
   .promotion-page { --promotion-hero-draw: 0px; --promotion-hero-hold: 0px; --promotion-intro-hold: 0px; --promotion-process-hold: 0px; }
   .promotion-hero { position: relative; }
+}
+
+/* ★ 메인배너 커진 후 높이 바꾸는 곳 (태블릿 이하) — 아래 80svh 숫자를 수정 (화면 높이의 %) */
+@media (max-width: 1024px) {
+  .hero-stage {
+    height: 80svh;
+    min-height: 0;
+  }
 }

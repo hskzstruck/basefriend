@@ -1,5 +1,9 @@
 gsap.registerPlugin(ScrollTrigger);
 
+// ★ 스크롤 연출 속도 조절: 값이 클수록 같은 연출을 더 천천히(스크롤을 더 많이 해야) 보여줌
+//   1 = 연출 1초 분량당 화면 높이 1배만큼 스크롤 / 0.5 = 절반
+const SCROLL_PER_SEC = 0.5;
+
 const header = document.querySelector('.site-header');
 const stage = document.querySelector('.hero-stage');
 const hero = document.querySelector('.hero');
@@ -35,13 +39,29 @@ video.addEventListener('loadedmetadata', () => {
 });
 
 function heroSizes() {
-  const finalWidth = Math.min(stage.clientWidth, stage.clientHeight * heroRatio);
-  const finalHeight = finalWidth / heroRatio;
-  const initialWidth = Math.min(1040, finalWidth, stage.clientHeight * (1040 / 533));
+  const compact = window.innerWidth <= 1024;          // 태블릿 이하 기준
+
+  const finalWidth = compact
+    ? stage.clientWidth
+    : Math.min(stage.clientWidth, stage.clientHeight * heroRatio);
+  const finalHeight = compact
+    ? stage.clientHeight
+    : finalWidth / heroRatio;
+
+  // 태블릿 이하: 최종 크기(화면 80%)의 일정 비율로 시작해서 스크롤하면 커짐
+  // 0.8 / 0.62 숫자를 조절하면 시작 크기가 바뀜 (작을수록 더 작게 시작)
+  const initialWidth = compact
+    ? finalWidth * 0.8
+    : Math.min(1040, finalWidth, stage.clientHeight * (1040 / 533));
+  // ★ 메인배너 시작 높이 바꾸는 곳 (태블릿 이하) — 아래 0.62 숫자를 수정 (최종 높이 대비 비율)
+  const initialHeight = compact
+    ? finalHeight * 0.62
+    : initialWidth * 533 / 1040;
   const finalRadius = window.innerWidth <= 800 ? 48 : 100;
+
   return {
     initialWidth,
-    initialHeight: initialWidth * 533 / 1040,
+    initialHeight,
     initialRadius: finalRadius * initialWidth / finalWidth,
     finalWidth,
     finalHeight,
@@ -170,12 +190,14 @@ if (reducedMotion.matches) {
   if (video.readyState >= 1) syncVideo(heroScrollTrigger.progress, true);
 }
 
+let resizeTimer;
 window.addEventListener('resize', () => {
-  const next = heroSizes();
   if (reducedMotion.matches) {
+    const next = heroSizes();
     gsap.set(hero, { width: next.finalWidth, height: next.finalHeight, borderRadius: next.finalRadius });
   }
-  ScrollTrigger.refresh();
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => ScrollTrigger.refresh(true), 250);
 });
 
 const concerns = document.querySelector('.concerns');
@@ -203,13 +225,16 @@ if (concerns) {
         paused: true,
       }));
       let floating = false;
+      const setFloating = (on) => {
+        if (on === floating) return;
+        floating = on;
+        floatTweens.forEach((tween) => (on ? tween.play() : tween.pause()));
+      };
 
       const timeline = gsap.timeline({
         paused: true,
         onUpdate() {
-          if (floating || this.time() < 0.48) return;
-          floating = true;
-          floatTweens.forEach((tween) => tween.play());
+          setFloating(this.time() >= 0.48);
         },
       });
 
@@ -243,11 +268,24 @@ if (concerns) {
           ease: 'power2.out',
         }, 1.9);
 
-      const trigger = ScrollTrigger.create({
+      // 데스크톱: 스크롤과 연동(scrub). 연출이 다 끝난 뒤에도 잠시 고정되어 글을 읽을 시간이 생김
+      if (pin) {
+        timeline.to({}, { duration: 1.4 }); // ★ 마지막 장면을 읽는 시간 (클수록 오래 고정)
+        timeline.pause(0);
+      }
+
+      const trigger = ScrollTrigger.create(pin ? {
         trigger: concerns,
-        start: pin ? 'top top' : 'top 70%',
-        end: pin ? '+=1400' : 'bottom 25%',
-        pin,
+        start: 'top top',
+        end: () => `+=${Math.round(timeline.duration() * SCROLL_PER_SEC * window.innerHeight)}`,
+        pin: true,
+        scrub: 0.6,
+        animation: timeline,
+        invalidateOnRefresh: true,
+      } : {
+        trigger: concerns,
+        start: 'top 70%',
+        end: 'bottom 25%',
         invalidateOnRefresh: true,
         onEnter() {
           timeline.timeScale(1).play();
@@ -282,16 +320,29 @@ if (brandValues && !reducedMotion.matches) {
     }, {
       y: 0,
       autoAlpha: 1,
-      duration: 0.2,
-      stagger: 0.2,
+      duration: pin ? 0.8 : 0.2,
+      stagger: pin ? 0.8 : 0.2,
       ease: 'power2.out',
     });
 
-    const trigger = ScrollTrigger.create({
+    // 데스크톱: 카드가 하나씩 스크롤에 맞춰 나타나고, 다 나온 뒤에도 잠시 고정
+    if (pin) {
+      timeline.to({}, { duration: 1 }); // ★ 마지막 장면을 읽는 시간 (클수록 오래 고정)
+      timeline.pause(0);
+    }
+
+    const trigger = ScrollTrigger.create(pin ? {
       trigger: brandValues,
-      start: pin ? 'top 45px' : 'top 70%',
-      end: pin ? '+=900' : 'bottom top',
-      pin,
+      start: 'top 45px',
+      end: () => `+=${Math.round(timeline.duration() * SCROLL_PER_SEC * window.innerHeight)}`,
+      pin: true,
+      scrub: 0.6,
+      animation: timeline,
+      invalidateOnRefresh: true,
+    } : {
+      trigger: brandValues,
+      start: 'top 70%',
+      end: 'bottom top',
       invalidateOnRefresh: true,
       onEnter() {
         timeline.timeScale(1).play();
@@ -394,7 +445,9 @@ if (serviceIntro && !reducedMotion.matches) {
 
     const reveal = gsap.timeline({
       paused: true,
-      onComplete: () => appPhone.classList.add('is-floating'),
+      onUpdate() {
+        appPhone.classList.toggle('is-floating', this.time() >= 1);
+      },
     });
     reveal
       .fromTo(appHeading, { y: 24 }, {
@@ -424,20 +477,20 @@ if (serviceIntro && !reducedMotion.matches) {
         ease: 'none',
       }, 0.77);
 
+    // 스크롤과 연동(scrub) + 다 나온 뒤에도 잠시 고정해서 읽을 시간 확보
+    reveal.to({}, { duration: 1.5 }); // ★ 마지막 장면을 읽는 시간 (클수록 오래 고정)
+    reveal.pause(0);
+
     const trigger = ScrollTrigger.create({
       trigger: serviceIntro,
-      start: 6167,
-      end: () => `+=${window.innerHeight}`,
+      // 화면 높이에 맞춰 앱 소개 영역이 화면 중앙쯤 오도록 시작 위치 계산 (기존엔 6167px 고정값)
+      start: () => `top ${Math.max(40, Math.round(window.innerHeight / 2 - 470))}px`,
+      end: () => `+=${Math.round(reveal.duration() * SCROLL_PER_SEC * window.innerHeight)}`,
       pin: serviceIntro,
       pinSpacing: true,
+      scrub: 0.6,
+      animation: reveal,
       invalidateOnRefresh: true,
-      onEnter() {
-        reveal.timeScale(1).play();
-      },
-      onLeaveBack() {
-        appPhone.classList.remove('is-floating');
-        reveal.timeScale(4).reverse();
-      },
     });
     const eventBlock = animateServiceBlock(
       serviceIntro.querySelector('.service-event'),
