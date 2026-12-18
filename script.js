@@ -39,24 +39,9 @@ video.addEventListener('loadedmetadata', () => {
 });
 
 function heroSizes() {
-  const compact = window.innerWidth <= 1024;          // 태블릿 이하 기준
-
-  const finalWidth = compact
-    ? stage.clientWidth
-    : Math.min(stage.clientWidth, stage.clientHeight * heroRatio);
-  const finalHeight = compact
-    ? stage.clientHeight
-    : finalWidth / heroRatio;
-
-  // 태블릿 이하: 최종 크기(화면 80%)의 일정 비율로 시작해서 스크롤하면 커짐
-  // 0.8 / 0.62 숫자를 조절하면 시작 크기가 바뀜 (작을수록 더 작게 시작)
-  const initialWidth = compact
-    ? finalWidth * 0.8
-    : Math.min(1040, finalWidth, stage.clientHeight * (1040 / 533));
-  // ★ 메인배너 시작 높이 바꾸는 곳 (태블릿 이하) — 아래 0.62 숫자를 수정 (최종 높이 대비 비율)
-  const initialHeight = compact
-    ? finalHeight * 0.62
-    : initialWidth * 533 / 1040;
+  const finalWidth = Math.min(stage.clientWidth, stage.clientHeight * heroRatio);
+  const finalHeight = finalWidth / heroRatio;
+  const initialWidth = Math.min(1040, finalWidth, stage.clientHeight * (1040 / 533));
   const finalRadius = window.innerWidth <= 800 ? 48 : 100;
 
   return {
